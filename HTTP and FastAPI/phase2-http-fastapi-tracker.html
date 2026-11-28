@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phase 2 – HTTP and FastAPI Tracker</title>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--text:#1d2433;--muted:#6b7385;--line:#e3e6ee;--accent:#2f6fed;--done:#1f9d63;--track:#e6e9f2}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1320;--card:#181d2e;--text:#e8ebf5;--muted:#8d95ab;--line:#272d42;--accent:#6b9bff;--done:#3ecf8e;--track:#262c40}}
+:root[data-theme=light]{--bg:#f6f7fb;--card:#fff;--text:#1d2433;--muted:#6b7385;--line:#e3e6ee;--accent:#2f6fed;--done:#1f9d63;--track:#e6e9f2}
+:root[data-theme=dark]{--bg:#0f1320;--card:#181d2e;--text:#e8ebf5;--muted:#8d95ab;--line:#272d42;--accent:#6b9bff;--done:#3ecf8e;--track:#262c40}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 60px}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+h1{font-size:22px;margin:0}
+.sub{color:var(--muted);font-size:13px;margin-top:2px}
+.btns{display:flex;gap:8px}
+button{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+.summary{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:16px 0 20px;position:sticky;top:8px;z-index:5}
+.count{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.count b{font-size:26px}
+.count span{color:var(--muted);font-size:13px}
+.bar{height:10px;background:var(--track);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .3s,background .3s}
+.bar i.full{background:var(--done)}
+.filters{display:flex;gap:6px;margin-top:12px}
+.filters button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:14px;overflow:hidden}
+.sh{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;border-bottom:1px solid var(--line);font-weight:600;font-size:14px}
+.sh small{color:var(--muted);font-weight:400}
+.item{display:flex;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid var(--line);cursor:pointer}
+.item:last-child{border-bottom:0}
+.item:hover{background:rgba(127,127,127,.06)}
+.item input{width:18px;height:18px;accent-color:var(--done);flex:none;cursor:pointer}
+.n{color:var(--muted);font-size:12px;width:22px;flex:none;text-align:right}
+.t{flex:1}
+.item.done .t{text-decoration:line-through;color:var(--muted)}
+.empty{padding:14px 16px;color:var(--muted);font-size:13px}
+.hide{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Phase 2 – HTTP and FastAPI</h1>
+      <div class="sub">Progress saves automatically in this browser.</div>
+    </div>
+    <div class="btns">
+      <button id="theme">Theme</button>
+      <button id="reset">Reset</button>
+    </div>
+  </header>
+
+  <div class="summary">
+    <div class="count"><b id="cnt">0/28 completed</b><span id="pct">0%</span></div>
+    <div class="bar"><i id="fill"></i></div>
+    <div class="filters">
+      <button data-f="all" class="on">All</button>
+      <button data-f="todo">Pending</button>
+      <button data-f="done">Done</button>
+    </div>
+  </div>
+
+  <div id="list"></div>
+</div>
+
+<script>
+const GROUPS=[
+ ["HTTP Fundamentals",[
+  "Client-server architecture","HTTP fundamentals","HTTP methods: GET, POST, PUT, PATCH, DELETE",
+  "URLs, headers, query parameters and request bodies","HTTP status codes","JSON request and response structures","REST API architecture"]],
+ ["FastAPI Core",[
+  "FastAPI installation and project setup","Creating a FastAPI application","Path parameters and query parameters",
+  "Request bodies and Pydantic models","Pydantic field validation and defaults","Response models and serialization"]],
+ ["API Design and Errors",[
+  "REST endpoint design","Filtering and pagination","HTTPException and error handling","Custom exception handlers"]],
+ ["Middleware, Async and HTTPX",[
+  "Middleware and CORS","Async API endpoints","HTTPX for external API requests","Timeouts, retries and concurrency"]],
+ ["Config and Security",[
+  "Environment variables and .env files","API keys and authentication basics","Input validation and API security"]],
+ ["Testing, Docs and Capstone",[
+  "Pytest and FastAPI TestClient","Dependency injection and dependency overrides","Swagger UI and OpenAPI documentation",
+  "Building and testing a complete FastAPI service"]]
+];
+const KEY="phase2-fastapi-tracker-v1", TKEY="phase2-fastapi-theme";
+const TOTAL=GROUPS.reduce((a,g)=>a+g[1].length,0);
+let state={}, filter="all";
+try{state=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+try{const t=localStorage.getItem(TKEY);if(t)document.documentElement.dataset.theme=t}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}};
+
+const list=document.getElementById("list");
+let n=0;
+GROUPS.forEach((g,gi)=>{
+  const sec=document.createElement("section");
+  sec.innerHTML=`<div class="sh"><span>${g[0]}</span><small data-g="${gi}"></small></div><div class="items"></div><div class="empty hide">Nothing here for this filter.</div>`;
+  const box=sec.querySelector(".items");
+  g[1].forEach(txt=>{
+    n++;const id=n;
+    const row=document.createElement("label");
+    row.className="item";row.dataset.id=id;row.dataset.g=gi;
+    row.innerHTML=`<input type="checkbox"><span class="n">${id}</span><span class="t"></span>`;
+    row.querySelector(".t").textContent=txt;
+    const cb=row.querySelector("input");
+    cb.checked=!!state[id];
+    cb.addEventListener("change",()=>{if(cb.checked)state[id]=1;else delete state[id];save();render()});
+    box.appendChild(row);
+  });
+  list.appendChild(sec);
+});
+
+function render(){
+  const done=Object.keys(state).length;
+  const p=Math.round(done/TOTAL*100);
+  cnt.textContent=`${done}/${TOTAL} completed`;
+  pct.textContent=p+"%";
+  fill.style.width=p+"%";
+  fill.classList.toggle("full",done===TOTAL);
+  document.title=`${done}/${TOTAL} – Phase 2 Tracker`;
+  GROUPS.forEach((g,gi)=>{
+    const sec=list.children[gi];
+    let gd=0,vis=0;
+    sec.querySelectorAll(".item").forEach(r=>{
+      const d=!!state[r.dataset.id];
+      if(d)gd++;
+      r.classList.toggle("done",d);
+      const show=filter==="all"||(filter==="done"&&d)||(filter==="todo"&&!d);
+      r.classList.toggle("hide",!show);
+      if(show)vis++;
+    });
+    sec.querySelector("small").textContent=`${gd}/${g[1].length}`;
+    sec.querySelector(".empty").classList.toggle("hide",vis>0);
+    sec.classList.toggle("hide",vis===0&&filter!=="all");
+  });
+}
+document.querySelectorAll(".filters button").forEach(b=>b.addEventListener("click",()=>{
+  filter=b.dataset.f;
+  document.querySelectorAll(".filters button").forEach(x=>x.classList.toggle("on",x===b));
+  render();
+}));
+document.getElementById("reset").addEventListener("click",()=>{
+  if(confirm("Reset all progress?")){state={};save();document.querySelectorAll(".item input").forEach(c=>c.checked=false);render()}
+});
+document.getElementById("theme").addEventListener("click",()=>{
+  const cur=document.documentElement.dataset.theme||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");
+  const nx=cur==="dark"?"light":"dark";
+  document.documentElement.dataset.theme=nx;
+  try{localStorage.setItem(TKEY,nx)}catch(e){}
+});
+render();
+</script>
+</body>
+</html>

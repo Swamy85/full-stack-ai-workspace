@@ -1,0 +1,2 @@
+Hello from message.txt
+This file is read by Node.js from app.js.

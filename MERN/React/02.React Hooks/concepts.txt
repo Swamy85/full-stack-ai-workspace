@@ -1,0 +1,126 @@
+/////////////////////////////////////////////////////
+
+60. useState
+
+//////////////////////////////////////////////////////
+
+=> useState is a react hook that allows a function component to store and update data.
+
+syntax:
+
+const [state,setState] useState(initialValue);
+
+import {useState} from 'react';
+
+
+/////////////////////////////////////////////////////////
+
+61. useEffect
+
+///////////////////////////////////////////////////////
+
+=> useEffect → perform side effects
+=> And API calls are one of its most important uses.
+
+=> A side effect is an operation that happens outside the normal process of calculating JSX.
+
+Examples:
+=================================
+Fetching data from an API
+Calling an external API
+Setting a timer
+Listening to browser events
+Updating the document title
+Working with external systems
+Subscribing/unsubscribing to something
+
+eg:
+=> fetch("/api/jobs");
+
+=> It's an interaction with something outside React.
+
+syntax:
+---------------------------------
+import { useEffect } from "react";
+
+useEffect(() => {
+  // side effect
+});
+
+=> Dependency Array:(3)
+-----------------------
+1. No dependency Array
+2. Empty dependency Array
+3. Dependencies
+
+///////////////////////////////////////////////////
+
+62.useRef
+
+////////////////////////////////////////////////////
+
+=> used to access DOM elememts and store values between renders without causing a re-render.
+syntax:
+cont myRef=useRef(initialValue);
+
+=> the valie stored inside :
+=> myRef.current
+
+why ?
+
+1. to access DOM elememts
+2. store a value without re-rendering
+
+=> useRef doesn't cause re-render
+
+
+///////////////////////////////////////////////
+
+63.useMemo
+
+//////////////////////////////////////////////////
+
+=> used to remember the result of a calculation so react doesnt unnecessarily calculate it again on every render.
+
+=> 
+
+
+/////////////////////////////////////////////////
+
+64. useCallback
+
+////////////////////////////////////////////////
+
+=> useCallback is a react hook used to remember a function between renders.
+=> The main purpose is to prevent React from creating a new function reference unnecessarily.
+=> remembers a function
+
+/////////////////////////////////////////////////
+
+65.custom hooks
+
+//////////////////////////////////////////////////
+
+=> A custom hook is a JS function that lets you reuse react hook logic across multiple components.
+
+=> A custom Hook:
+
+Is a normal JavaScript function
+Usually starts with use
+Can use React Hooks inside it
+Lets us reuse logic
+
+=> Rule 1 — Name starts with use
+=> Rule 2 — Hooks can be used inside the custom Hook
+=> Rule 3 — Don't call Hooks conditionall
+
+
+
+
+
+
+
+
+
+
+

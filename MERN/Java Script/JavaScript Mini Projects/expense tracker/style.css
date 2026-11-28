@@ -1,0 +1,64 @@
+/* General page */
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f4f4;
+    margin: 0;
+}
+
+/* Main container */
+.container {
+    width: 600px;
+    max-width: 90%;
+    margin: 40px auto;
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+}
+
+/* Form */
+form {
+    display: grid;
+    gap: 10px;
+}
+
+/* Inputs */
+input,
+select,
+button {
+    padding: 10px;
+    font-size: 16px;
+}
+
+/* Button */
+button {
+    cursor: pointer;
+}
+
+/* Summary */
+.summary {
+    display: flex;
+    justify-content: space-between;
+    margin: 25px 0;
+}
+
+/* Transaction */
+li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 12px;
+    margin-top: 8px;
+
+    background: #eee;
+}
+
+/* Income */
+.income {
+    border-left: 5px solid green;
+}
+
+/* Expense */
+.expense {
+    border-left: 5px solid red;
+}

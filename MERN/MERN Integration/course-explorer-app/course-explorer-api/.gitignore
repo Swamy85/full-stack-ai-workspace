@@ -1,0 +1,8 @@
+# Never commit environment variables or database credentials
+.env
+
+# Installed packages
+node_modules/
+
+# Debug logs
+npm-debug.log*

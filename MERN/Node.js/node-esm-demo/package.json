@@ -1,0 +1,9 @@
+{
+  "name": "node-esm-demo",
+  "version": "1.0.0",
+  "description": "Node.js ES Modules learning project",
+  "type": "module",
+  "scripts": {
+    "start": "node src/app.js"
+  }
+}

@@ -1,0 +1,57 @@
+Topic 66 — Controlled Components 📝
+============================================
+
+=> Controlled components are the standard React approach for handling forms.
+=> In a controlled component, React's state controls the input value.
+
+68. Form Validation
+========================================================
+=> client side Validation
+React → Check input → Show error
+=> server side Validation
+React → API → Express → Validate → MongoDB
+
+
+69. React Routing
+================================================
+
+npm install react-router-dom => package
+
+=> BrowserRouter - enables routing
+=> Routes - contains your Routes
+=> Route - defines a url and component
+=> Link - navigate without a full page reload
+=> NavLink - 
+
+Route - syntax
+===================
+<Route
+path="/jobs/:id"
+element={<JobsDetails/>}
+/>
+
+Read Parameters
+====================
+const { id } = useParams();
+
+Nested Routes
+======================
+=> its own internal pages/routes
+
+outlet
+=======
+Render the matching child route here.
+
+using different layout for each dashboard
+ex: admin dashboard, user dashboard etc
+
+Protected Routes
+======================
+
+“This page can only be accessed by logged-in users.”
+
+Navigate and useNavigate
+===============================
+
+
+

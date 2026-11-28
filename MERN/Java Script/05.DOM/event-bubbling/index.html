@@ -1,0 +1,30 @@
+//event bubbling
+//the event travel from child to parent(upward through its parent element)
+
+
+<!-- <div id="parent">
+    <button id="child">Click Me</button>
+</div> -->
+
+// button → div → body → html → document
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Task Manager</title>
+</head>
+<body>
+
+    <h2>Tasks</h2>
+
+    <button id="addTask">Add Task</button>
+
+    <ul id="taskList">
+        <li>Learn JavaScript</li>
+        <li>Learn React</li>
+    </ul>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

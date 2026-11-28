@@ -1,0 +1,62 @@
+GET Requests with React
+==============================
+
+=> A GET request is used when the frontend wants to retrieve data.
+=> HTTP GET is generally used to retrieve resources.
+
+A. fetch()
+==============
+
+=> JavaScript provides the Fetch API for making HTTP requests.
+=> GET Is the Default Method
+=> You don't have to explicitly write method: "GET".
+
+3 states
+==============
+
+data
+loading
+error
+
+
+POST Requests 📤
+===============================
+
+=> POST → send/create data
+
+=> fetch("/api/jobs", {
+  method: "POST"
+});
+
+=> Content-Type" : "application/json"
+
+=> This tells the backend:
+"The request body contains JSON."
+
+ex: 
+================================
+fetch("/api/jobs", {
+  method: "POST",
+
+  headers: {
+    "Content-Type": "application/json"
+  },
+
+  body: JSON.stringify(job)
+});
+
+
+PUT/PATCH
+===================
+
+=> PUT
+
+Usually means:
+Replace the resource with the new representation.
+
+=> PATCH
+
+Usually means:
+Modify only specific fields.
+
+

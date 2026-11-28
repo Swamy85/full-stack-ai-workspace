@@ -1,0 +1,333 @@
+
+/* Page layout and the main hero section. */
+.app-shell {
+  width: min(1180px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 36px 0 20px;
+}
+
+.hero {
+  padding: 38px;
+  border-radius: 24px;
+  color: #fff;
+  background: linear-gradient(130deg, #172554, #1d4ed8, #0f766e);
+  box-shadow: 0 16px 38px rgba(30, 64, 175, 0.15);
+}
+
+.eyebrow {
+  margin-bottom: 9px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  margin-bottom: 12px;
+  font-size: clamp(2rem, 5vw, 3.4rem);
+}
+
+.hero > p:not(.eyebrow) {
+  max-width: 650px;
+  line-height: 1.7;
+  color: #e0e7ff;
+}
+
+.hero-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 36px;
+  margin-top: 26px;
+}
+
+.hero-stats div {
+  display: grid;
+  gap: 5px;
+}
+
+.hero-stats strong {
+  font-size: 1.8rem;
+}
+
+.hero-stats span {
+  font-size: 0.85rem;
+  color: #dbeafe;
+}
+
+/* Two-column layout: course form and course list. */
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.75fr) minmax(0, 1.5fr);
+  gap: 22px;
+  margin-top: 24px;
+  align-items: start;
+}
+
+.panel {
+  padding: 25px;
+  background: #fff;
+  border: 1px solid #e5eaf2;
+  border-radius: 18px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.section-heading .eyebrow {
+  color: #2563eb;
+}
+
+.section-heading h2 {
+  margin-bottom: 0;
+  font-size: 1.35rem;
+}
+
+/* Form controls. */
+.course-form {
+  display: grid;
+  gap: 10px;
+}
+
+.course-form label,
+.search-label {
+  margin-top: 6px;
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.course-form input,
+.course-form select,
+.search-input {
+  width: 100%;
+  min-height: 43px;
+  padding: 10px 12px;
+  border: 1px solid #d7dfeb;
+  border-radius: 9px;
+  color: #1f2937;
+  background: #fff;
+}
+
+.course-form input:focus,
+.course-form select:focus,
+.search-input:focus {
+  outline: 2px solid #93c5fd;
+  border-color: #2563eb;
+}
+
+.course-form button,
+.secondary-button {
+  padding: 11px 15px;
+  border: 0;
+  border-radius: 9px;
+  font-weight: 700;
+}
+
+.course-form button {
+  margin-top: 10px;
+  color: #fff;
+  background: #1d4ed8;
+}
+
+.course-form button:hover:not(:disabled) {
+  background: #1e40af;
+}
+
+.secondary-button {
+  color: #1d4ed8;
+  background: #eff6ff;
+}
+
+.secondary-button:hover:not(:disabled) {
+  background: #dbeafe;
+}
+
+.form-error {
+  margin: 5px 0;
+  color: #b91c1c;
+  font-size: 0.88rem;
+}
+
+/* Search and course cards. */
+.search-label {
+  display: block;
+  margin: 0 0 8px;
+}
+
+.search-input {
+  margin-bottom: 18px;
+}
+
+.course-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.course-card {
+  min-width: 0;
+  padding: 17px;
+  border: 1px solid #e2e8f0;
+  border-radius: 13px;
+  background: #fbfdff;
+  transition: transform 150ms ease, box-shadow 150ms ease;
+}
+
+.course-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.07);
+}
+
+.course-card-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.category-tag,
+.level-tag {
+  display: inline-block;
+  padding: 5px 8px;
+  border-radius: 6px;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.category-tag {
+  color: #1d4ed8;
+  background: #dbeafe;
+}
+
+.level-tag {
+  color: #475569;
+  background: #e2e8f0;
+}
+
+.level-beginner {
+  color: #166534;
+  background: #dcfce7;
+}
+
+.level-intermediate {
+  color: #92400e;
+  background: #fef3c7;
+}
+
+.level-advanced {
+  color: #9f1239;
+  background: #ffe4e6;
+}
+
+.course-card h3 {
+  margin-bottom: 9px;
+  overflow-wrap: anywhere;
+  font-size: 1.08rem;
+}
+
+.instructor {
+  color: #64748b;
+  font-size: 0.88rem;
+}
+
+.course-card-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid #e2e8f0;
+  font-size: 0.8rem;
+}
+
+.course-id {
+  color: #94a3b8;
+}
+
+/* Feedback messages and empty/loading states. */
+.notice {
+  padding: 12px 14px;
+  margin-bottom: 16px;
+  border-radius: 9px;
+  font-size: 0.9rem;
+}
+
+.notice p {
+  margin: 5px 0 0;
+}
+
+.error-notice {
+  color: #991b1b;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+}
+
+.success-notice {
+  color: #166534;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+}
+
+.empty-state {
+  padding: 30px 15px;
+  text-align: center;
+  color: #64748b;
+  background: #f8fafc;
+  border: 1px dashed #cbd5e1;
+  border-radius: 12px;
+}
+
+.empty-state h3 {
+  margin-bottom: 8px;
+  color: #334155;
+}
+
+.empty-state p {
+  margin-bottom: 0;
+  line-height: 1.6;
+}
+
+.app-footer {
+  padding: 26px 0 10px;
+  color: #64748b;
+  font-size: 0.83rem;
+  text-align: center;
+}
+
+/* Adapt the layout for tablets and phones. */
+@media (max-width: 850px) {
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .app-shell {
+    width: min(100% - 20px, 1180px);
+    padding-top: 12px;
+  }
+
+  .hero,
+  .panel {
+    padding: 20px;
+    border-radius: 14px;
+  }
+
+  .course-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .list-heading {
+    align-items: flex-start;
+  }
+
+  .hero-stats {
+    gap: 24px;
+  }
+}

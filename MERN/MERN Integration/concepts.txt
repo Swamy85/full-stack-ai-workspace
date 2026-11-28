@@ -1,0 +1,118 @@
+1. What is API architecture?
+======================================================
+API architecture is the way we organize the parts of a backend that receive requests, validate input, execute business logic, access data, and return responses.
+
+React frontend
+Form, event list, loading and error states
+
+Routes
+Match HTTP method and URL
+
+Controllers
+Handle request and response
+
+Services
+Business rules and operations
+
+Models and database
+Validate and persist event data
+
+This separation is called a layered architecture. It is a common approach for Express applications, though not the only valid design.
+
+2. Understand each layer
+Layer	Main responsibility	EventDesk example
+Routes	Map URLs and HTTP methods	POST /api/events
+Middleware	Handle cross-cutting concerns	JSON parsing, authentication, errors
+Controllers	Coordinate requests and responses	Read form data and return 201 Created
+Services	Apply business rules	Validate event title and ticket price
+Models	Define data structure	Mongoose Event schema
+Database	Persist information	MongoDB event documents
+Frontend service	Communicate with the API	Send GET and POST requests
+
+
+
+Topic 123 — Frontend API Service in MERN
+=================================================
+
+A frontend API service is a dedicated module that contains the functions React uses to communicate with a backend API.
+
+Concept	What it means
+API base URL ->	Common starting URL for backend endpoints
+Request helper -> 	A reusable function that performs HTTP requests
+fetch() -> 	Browser API used to send HTTP requests
+HTTP method	Describes the operation, such as GET or POST
+Headers	Metadata sent with a request, such as Content-Type
+Request body	Data sent to the backend, typically JSON
+Response body	Data returned by the backend
+HTTP status	Indicates success or failure, such as 200, 201, or 400
+JSON parsing	Converts a JSON response into a JavaScript value
+Error propagation	Allows a component to catch and display an API error
+Environment variable	Configuration value that can vary between environments
+
+Topic 124 — CRUD Integration in MERN
+=====================================================
+
+Topic 131 — User Registration in MERN: Basic to Advanced
+=====================================================
+User registration is the process through which a new user creates an account on a website.
+
+-> An endpoint is a URL and HTTP method that the frontend uses to communicate with the backend.
+-> A registration system must never store a user's password as plain text.
+Instead, it stores a password hash produced by a password-hashing algorithm such as bcrypt.
+-> A Mongoose model describes how user data should be represented in MongoDB.
+
+Topic 132 — User Login in MERN: Basic to Advanced 🔐
+=======================================================
+-> Registration creates an account. Login verifies that someone knows the credentials associated with an existing account.
+Login
+Email + password entered
+      ↓
+Find user by email
+      ↓
+Retrieve stored passwordHash
+      ↓
+bcrypt.compare(enteredPassword, passwordHash)
+      ↓
+Correct → success
+Incorrect → reject
+
+=> A password hash is not normally decrypted. bcrypt verifies the submitted password by comparing it with the stored hash.
+=> so ordinary string equality cannot verify the password. Instead, bcrypt uses the stored hash to verify the candidate password:
+-> const isMatch = await bcrypt.compare(
+  submittedPassword,
+  storedPasswordHash
+);
+
+
+Topic 133/144 — Password Hashing 🔐
+====================================================
+-> use a purpose-built password-hashing algorithm such as bcrypt, scrypt, or Argon2id rather than ordinary encryption or a fast general-purpose hash.
+-> SHA-256 is useful for many integrity and cryptographic applications, but it is very fast. Attackers can test enormous numbers of password guesses quickly if passwords are stored as plain SHA-256 hashes.
+Bcrypt is designed to make password guessing more expensive. It also uses a salt and a configurable work factor.
+-> A salt is a random value used when generating a password hash.
+
+const isMatch = await bcrypt.compare(password, user.passwordHash);
+
+Topic 134/144 — JWT Authentication 🔐
+====================================================
+-> JWT stands for JSON Web Token. It is a compact, signed token that the server can verify to establish which user the token represents.
+
+A typical signed JWT has three parts separated by dots:
+Header
+Describes the token type and signing algorithm.
+
+Payload
+Contains claims, such as the authenticated user's ID and expiry.
+
+Signature
+Helps the server detect changes to the signed token.
+
+Illustrative format
+header.payload.signature
+
+CORS — Cross-Origin Resource Sharing.
+
+An origin consists of three parts:
+- Protocol: http or https
+- Hostname: localhost, example.com, etc.
+- Port: 3000, 5000, 5173, etc.

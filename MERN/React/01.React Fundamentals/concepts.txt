@@ -1,0 +1,118 @@
+  ===========================
+||      55.   PROPS          ||
+  ===========================
+
+=> PROPS are what make components dynamic and reusable.
+PROPS==Properties
+
+PROPS==> are used to pass data from a parent component to child component
+
+=> Same component, different data.
+============================
+In React:
+
+<User name="Swamy" age={23} />
+
+Here:
+
+name and age are props.
+User is the child component.
+The parent is passing data to the child.
+
+=> Receive props
+============================================
+function User(props) {
+  return <h1>{props.name}</h1>;
+}
+
+=> Destructive props
+-----------------------------------------
+function User({name}){
+    return <h1>{name}</h1>;
+}
+===================================
+
+
+
+//////////////////////////////////////////////////////////////////////////////////////
+
+
+-----------|  56. STATE   ------
+
+
+///////////////////////////////////////////////////////
+
+=> State is component-managed data that can change and cause the component to re-render.
+
+=> State is data that can change during the lifetime of a React component.
+
+=> State is data that the component owns and can change.
+
+=> import { useState} from "react";
+
+=> basic syntax
+=> cont [cnt,setcnt]=useState(0);
+=> cnt-> current state value
+=> setcnt-> function used to update state
+=> useState(0)-> initial value is 0.
+
+
+
+///////////////////////////////////////////////////////////
+
+57. Events
+
+/////////////////////////////////////////////////////////
+
+=> An event is something that happens in the browser because of a user or the system.
+
+examples:
+
+Click a button       → click
+Type in an input     → change
+Submit a form        → submit
+Move mouse           → mouseMove
+Mouse enters element → mouseEnter
+Keyboard press       → keyDown
+
+=> In React, we attach event handlers to JSX elements.
+
+=> onClick()
+=> onSubmit();
+=> onChange();
+
+////////////////////////////////////////////////////
+
+58. Conditional Rendering
+
+///////////////////////////////////////////////
+
+=> The ability to show different UI depending on a Condition.
+=> Render different ui based on condition.
+
+=> Ternary Operator
+=> condition ? trueResult : falseResult
+
+
+////////////////////////////////////////////////////////
+
+59. Lists & Keys
+
+///////////////////////////////////////////////////////
+
+=> map() creates a new result for every item in an array.
+
+=> When rendering a list, React needs to identify which item is which.
+=> So we provide a key.
+=> eg:
+
+{jobs.map((job) => (
+  <div key={job.id}>         <==>  this is the key
+    <h2>{job.title}</h2>
+    <p>{job.company}</p>
+  </div>
+))}
+
+=> Keys should be Unique
+
+

@@ -1,0 +1,109 @@
+.container {
+  max-width: 1000px;
+
+  margin: auto;
+
+  padding: 30px;
+}
+
+.navbar {
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  padding: 15px 40px;
+
+  background: #222;
+
+  color: white;
+}
+
+.nav-links {
+  display: flex;
+
+  gap: 20px;
+}
+
+.nav-links a {
+  color: white;
+
+  text-decoration: none;
+}
+
+.nav-links a.active {
+  font-weight: bold;
+
+  text-decoration: underline;
+}
+
+.page {
+  padding: 30px 0;
+}
+
+.button {
+  display: inline-block;
+
+  padding: 10px 18px;
+
+  margin-top: 15px;
+
+  background: #222;
+
+  color: white;
+
+  text-decoration: none;
+
+  border-radius: 5px;
+}
+
+.application-form {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 10px;
+
+  width: 450px;
+
+  padding: 25px;
+
+  background: white;
+
+  border-radius: 10px;
+
+  box-shadow:
+    0 2px 10px
+    rgba(0, 0, 0, 0.1);
+}
+
+.application-form input {
+  padding: 10px;
+
+  border: 1px solid #ccc;
+
+  border-radius: 5px;
+}
+
+.application-form button {
+  padding: 11px;
+
+  margin-top: 10px;
+
+  cursor: pointer;
+}
+
+.application-form button:disabled {
+  cursor: not-allowed;
+
+  opacity: 0.6;
+}
+
+.error {
+  color: #c00;
+}
+
+.success {
+  color: #087a20;
+}

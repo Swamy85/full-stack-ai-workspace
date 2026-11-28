@@ -1,0 +1,47 @@
+Web Storage
+    │
+    ├── localStorage
+    │
+    └── sessionStorage
+
+//Both store data as key-value pairs.
+
+//3. localStorage
+
+=> localStorage stores data in the browser and normally keeps it until it is explicitly removed.
+
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Shopping Cart</title>
+</head>
+<body>
+
+    <h2>Products</h2>
+
+    <button onclick="addProduct('Laptop', 50000)">
+        Add Laptop
+    </button>
+
+    <button onclick="addProduct('Mouse', 1000)">
+        Add Mouse
+    </button>
+
+    <button onclick="addProduct('Keyboard', 2000)">
+        Add Keyboard
+    </button>
+
+    <h2>Cart</h2>
+
+    <ul id="cartList"></ul>
+
+    <p id="total"></p>
+
+    <button onclick="clearCart()">Clear Cart</button>
+
+    <script src="app.js"></script>
+
+</body>
+</html>

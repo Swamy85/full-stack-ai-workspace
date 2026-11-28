@@ -1,0 +1,240 @@
+81. Node.js
+==================
+
+=> Node.js is the runtime environment that allows JavaScript to run outside the browser.
+
+Node.js is:
+A JavaScript runtime environment.
+
+Node.js uses Google's V8 JavaScript engine.
+
+npm
+===================
+Node Package Manager
+
+It allows us to:
+
+-> Install packages
+-> Manage dependencies
+-> Run scripts
+-> Create projects
+
+But Node.js doesn't normally have a browser DOM.
+
+
+Node provides built-in modules/APIs.
+==========================================
+
+fs
+path
+http
+os
+crypto
+events
+stream
+
+
+libuv => libuv is a library used by Node.js to provide asynchronous I/O and the event loop.
+libuv helps Node handle operations such as:
+- File system operations
+- Networking
+- Timers
+- Asynchronous I/O
+
+
+83. npm & package.json
+==========================
+
+npm = Node Package Manager
+It is the standard package manager commonly used with Node.js.
+It helps developers:
+- Install packages
+- Remove packages
+- Update packages
+- Manage project dependencies
+- Run project scripts
+- Share packages
+- Reproduce a project's environment
+
+=> A package is reusable code distributed through npm.
+
+package.json
+======================
+package.json is the configuration and metadata file for a Node.js project.
+
+Semantic Versioning
+=========================
+
+MAJOR.MINOR.PATCH
+======================
+
+5 . 1 . 0
+│   │   │
+│   │   └── Patch
+│   └────── Minor
+└────────── Major
+
+npm ci
+====================
+Designed for clean, reproducible installs using the lockfile.
+
+Node.js Modules
+=====================
+
+=> A module is a piece of reusable code that can be used by another part of an application.
+
+The ./ means: =======> uses (require):
+Current directory.
+
+
+built in modules
+======================
+
+fs
+path
+http
+os
+events
+crypto
+url
+stream
+util
+
+exports
+===============
+module.exports = {
+  add,
+  subtract
+};
+
+
+file system=
+==============================
+
+=> fs
+
+import fs from "node:fs";
+
+syncronous
+==================
+
+const data=fs.readFileSync("data.txt","utf8");
+
+fs.appendFileSync
+fs.unlinkSync
+fs.renameSync
+fs.existsSync
+fs.mkdirSync
+
+
+path module
+=================
+
+import path from "node:path";
+
+Node.js
+   │
+   ├── fs
+   │    └── Works with files
+   │
+   └── path
+        └── Understands file/folder locations
+
+path.join() => data\jobs\jobs.json
+==========================================
+const filePath = path.resolve(
+    "data",
+    "jobs",
+    "jobs.json"
+);
+
+console.log(filePath);
+
+path.resolve()
+=====================
+it create absolute path
+
+ex: C:\Users\Swamy\job-project\data\jobs\jobs.json
+
+
+88. Node.js HTTP Module
+===================================================
+
+built in module => node:http
+
+import http from "node:http";
+
+With it, we can:
+- Create a server
+- Receive requests
+- Read URLs
+- Identify HTTP methods
+- Send responses
+- Set status codes
+- Set headers
+- Send JSON
+- Create basic routing
+And importantly:
+Express is built on top of Node's HTTP capabilities.
+
+
+89. Node.js Environment Variables
+=============================================
+
+=> Environment variables are values provided to an application by its environment rather than being permanently written into the source code.
+
+=> process.env ==> access through this
+
+=> Environment variables allow the same code to work with different configurations.
+
+console.log(
+    process.env.PORT
+);
+
+.env file
+===================================
+=> The .env file contains key-value configuration.
+
+PORT=5000
+APP_NAME=Job Portal
+NODE_ENV=development
+
+=> it stores string type always
+
+.gitignore
+=====================================
+
+
+event-driven
+====================================
+=> Node.js applications are largely designed around events.
+
+An event represents something that happened.
+ex:
+"request received"
+"file read completed"
+"connection established"
+"data received"
+"error occurred"
+
+"Node.js is single-threaded, so it can only do one thing."
+
+EvenetEmitter
+================================
+.on()
+.emit()
+once()
+off() => After off() the listener no longer responds to that event.
+
+
+
+
+.on()
+ ↓
+Listen
+
+.emit()
+ ↓
+Trigger
+
+

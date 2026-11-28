@@ -1,0 +1,16 @@
+[
+  {
+    "id": 1,
+    "title": "Java Developer",
+    "company": "TCS",
+    "location": "Hyderabad",
+    "salary": "4.5 LPA"
+  },
+  {
+    "id": 2,
+    "title": "MERN Stack Developer",
+    "company": "Infosys",
+    "location": "Bangalore",
+    "salary": "6 LPA"
+  }
+]

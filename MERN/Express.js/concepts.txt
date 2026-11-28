@@ -1,0 +1,599 @@
+91. EXpress.js
+==========================
+=> Express.js is a web framework for Node.js.
+
+-> Node gives us low-level HTTP functionality:
+
+Express provides a much cleaner API for:
+- Servers
+- Routes
+- Middleware
+- Request handling
+- Response handling
+- REST APIs
+- Error handling
+
+
+instead of 
+if(
+    method==="GET" &&
+    pathname==="/jobs"
+){
+    ...
+}
+we will write
+
+app.get("/jobs",(req,res)=>{
+    ...
+})
+
+parsing
+
+app.use(express.json());
+
+res.json(data);
+
+const app = express();
+-----------------------------------------
+this creates the express application
+
+app is used for backend application object
+
+app.get()
+app.post()
+app.put()
+app.patch()
+app.delete()
+app.use()
+app.listen() => start listening on HTTP requests
+
+first route
+========================
+app.get("/",(req,res)=>{
+    res.send("Home page");
+});
+
+app.get()
+   ↓
+HTTP GET request
+
+"/"
+   ↓
+URL path
+
+(req, res)
+   ↓
+Request + Response
+
+res.send()
+   ↓
+Send response
+
+
+req => represents the incoming request.
+ex:
+req.method
+req.url
+req.headers
+req.params
+req.query
+req.body
+
+res => which is used to send the response.
+ex:
+res.send()
+res.json()
+res.status()
+res.end()
+
+Express automatically handles JSON response formatting.
+(no need for JSON.stringify())
+
+Middleware
+=====================================
+app.use(express.json());
+this alllows Express to parse JSON request bodies.
+
+Then:
+req.body
+
+becomes available.
+
+
+🚀 Topic 92 — Creating an Express Server
+======================================================
+
+-> An Express server is a Node.js HTTP server powered by the Express framework.
+
+const app = express();
+it creates the express application object.
+
+app.listen(5000);
+starts an HTTP server that listens for incoming requests.
+
+app.js
+================================
+Responsible for:
+- creating Express app
+- middleware
+- routes
+- application configuration
+
+server.js
+=========================================
+Responsible for:
+- starting HTTP server
+- server-level errors
+- graceful shutdown
+
+The reason is that app is the Express application, while server is the actual Node HTTP server returned by app.listen().
+
+🚀 Topic 93 — Express Routing
+======================================
+=> Express routing determines which code should handle each request.
+
+route defines:
+------------------
+HTTP method + URL path + function that handles the request.
+HTTP methods: GET, POST, PUT, PATCH, delete
+
+Method: GET
+Path:   /jobs
+
+ex:
+----------------------------
+app.get("/", (req, res) => {
+    res.send("Home Page");
+});
+
+eg:
+-------
+
+app.get("/jobs", (req, res) => {
+    res.send("Get jobs");
+});
+
+app.post("/jobs", (req, res) => {
+    res.send("Create job");
+});
+
+app.put("/jobs/101", (req, res) => {
+    res.send("Update job");
+});
+
+app.delete("/jobs/101", (req, res) => {
+    res.send("Delete job");
+});
+
+The path is the URL portion after the domain/host.
+
+// http://localhost:5000/jobs
+
+/jobs is the route path
+
+route handler
+-----------------------
+(req, res) => {
+    res.json({
+        message: "Hello"
+    });
+}
+
+where:
+- req = incoming request
+- res = outgoing response
+
+But imagine a real Job Portal with 30–50 routes.
+Putting everything inside server.js becomes messy.
+That's why we use:
+express.Router()
+-----------------------
+express.Router() allows us to create a mini Express application specifically for a group of routes.
+
+🚀 Topic 94 — Express Route Parameters
+=============================================
+
+route Parameters uses dynamic values
+=> A route parameter is a dynamic value inside a URL.
+
+req.params.id
+=====================
+path is -> /jobs/101
+101 -> is the id
+
+
+Parameter Values Are Strings
+
+Route parameter -> Usually identifies a specific resource. eg: req.params.id
+Query parameter -> Usually controls filtering, searching, sorting, pagination, etc. eg: req.query.location
+
+🚀 Topic 95 — Express Query Parameters
+===========================================
+query parameters are commonly used for:
+- 🔎 Search
+- 🎯 Filtering
+- ↕️ Sorting
+- 📄 Pagination
+- 💰 Salary filters
+- 📍 Location filters
+- 🏷️ Category filters
+
+req.query
+
+=> A query parameter is extra information added to a URL after ?
+eg: /jobs?location=Hyderabad
+/jobs?location=Hyderabad&role=Java
+
+/path?key=value
+
+Multiple query parameters are separated by: &
+
+const location = req.query.location;
+/jobs?location=Hyderabad
+
+
+🚀 Topic 96 — Express Request & Response
+===================================================
+(req,res) => objects 
+Client
+  │
+  │ Request
+  ↓
+ req
+Express
+  │
+  │ Response
+  ↓
+ res
+  │
+  ↓
+Client
+
+
+req.params
+req.query
+req.body -> JSON data
+req.headers -> HTTP requests contain headers.
+req.method -> Returns the HTTP method.
+req.url -> Returns the request URL/path.
+req.ip -> Express can provide the client's IP address:
+
+res.status() -> Sets the HTTP status code.
+res.json() -> Sends a JSON response.
+res.send() -> Can send text or other response content.
+res.set() -> You can set response headers.
+res.redirect()
+res.status().json()
+
+
+req means:
+Request
+
+It contains information sent from the client to the server.
+
+res means:
+Response
+
+It is used by the server to send information back to the client.
+ eg: res.json({
+    message:"Job created successfully"
+ })
+
+
+req.body
+This is very important for POST, PUT, and PATCH requests.
+
+ You need:
+app.use(express.json());
+
+Without that middleware, JSON request bodies aren't parsed into req.body.
+
+STAtUS codes
+========================== 
+200 → Success
+201 → Created
+400 → Bad Request
+401 → Unauthorized
+403 → Forbidden
+404 → Not Found
+409 → Conflict
+500 → Server Error
+
+🚀 Topic 97 — Express Middleware
+==========================================
+
+-> middleware is what makes a real Express backend powerful and organized.
+-> to understand what happens between receiving a request and sending the response.
+
+defn:
+
+-> Middleware is a function that runs during the request-response cycle.
+
+structure:
+(req, res, next) => {
+    // middleware logic
+
+    next();
+}
+
+req  → Request
+res  → Response
+next → Move to next middleware/handler
+
+basic Middleware:
+app.use((req,res,next)=>{
+    console.log("Middleware executed");
+    next();
+})
+
+common way:
+app.use(middleware);
+
+app.use(express.json());
+This is built-in Express middleware.
+
+built in:
+------------------
+express.json()
+express.urlencoded()
+express.static()
+
+🚀 Topic 98 — Custom Middleware
+===================================================
+
+-> Custom middleware is middleware that you write yourself for your application's specific requirements.
+export function myMiddleware(req, res, next) {
+
+    // Your logic
+
+    next();
+}
+
+Real applications need functionality that shouldn't be repeated inside every controller.
+
+Middleware
+---------------------
+Logging
+Authentication
+Authorization
+Validation
+Rate limiting
+Request transformation
+
+controller
+===============
+Create job
+Get job
+Update job
+Delete job
+
+service
+-------------------
+Business logic
+Database operations
+Complex calculations
+External API operations
+
+
+99. Express Error Handling 🚨
+====================================================
+
+-> An error occurs when something goes wrong while processing a request.
+
+1. Validation error
+Client sends invalid data.
+
+2. Not Found
+Requested resource doesn't exist.
+
+3. Authentication error
+User isn't logged in.
+
+4. Authorization error
+User is logged in but doesn't have permission.
+
+5. Server/database error
+Something unexpected happens.
+
+Error middleware has four parameters:
+(err, req, res, next) => {
+}
+eg:
+function errorHandler(err, req, res, next) {
+
+    res.status(500).json({
+        success: false,
+        message: err.message
+    });
+}
+
+(err,req,res,next)
+Express recognizes that this is an error-handling middleware.
+
+Express 5 automatically forwards rejected promises from async route handlers.
+
+AppError -Custom
+---------------
+
+isOperational
+
+Expected errors
+Job not found
+Invalid input
+Unauthorized
+Forbidden
+
+Unexpected programming/server errors
+undefined.property
+Database crash
+Programming bug
+Unexpected failure
+
+throw -> Stops normal execution and creates an error.
+throw new Error("Something went wrong");
+
+Concept 2 — next(error)
+Passes the error to Express error handling.
+
+Concept 3 — statusCode -> Stores the HTTP status we want.
+error.statusCode = 404;
+
+Concept 4 — Centralized Error Handler
+app.use(errorHandler);
+One place handles errors from the application.
+
+100. REST API 🚀
+=============================================
+
+API = Application Programming Interface
+In a MERN application, the frontend and backend communicate through APIs.
+
+REST = Representational State Transfer
+REST is an architectural style for designing web APIs around resources.
+
+REST APIs are generally stateless.
+-> That means the server should not depend on the previous request to understand the current request
+
+API Versioning
+/api/v1/jobs
+/api/v2/jobs
+
+
+/api/v1/jobs
+/api/v1/jobs/101
+/api/v1/users
+/api/v1/users/10
+/api/v1/applications
+
+
+101. HTTP Methods 🌐
+==============================================
+
+An HTTP method tells the server what the client wants to do.
+HTTP Method = Action/Intent
+URL         = Resource
+
+GET -> GET is used to retrieve data.
+POST -> POST is commonly used to create a new resource.
+PUT -> Replace the resource with the representation provided.
+PATCH -> Partially Update a Resource
+DELETE -> Used to delete a resource.
+HEAD -> HEAD is similar to GET, but the server returns headers without the response body.
+OPTIONS -> OPTIONS asks the server what communication methods/options are supported for a resource.
+It is especially relevant to CORS and browser preflight requests.
+
+
+102. HTTP Status Codes 📡
+===============================================
+-> 102. HTTP Status Codes 📡
+
+5 categories
+-----------------------------------------
+1xx → Informational
+100 Continue
+101 Switching Protocols
+
+2xx → Success
+200 OK
+201 Created
+202 Accepted
+204 No Content
+
+3xx → Redirection
+301 Moved Permanently
+302 Found
+304 Not Modified
+307 Temporary Redirect
+308 Permanent Redirect
+
+4xx → Client Error
+400 Bad Request
+401 Unauthorized
+403 Forbidden
+404 Not Found
+405 Method Not Allowed
+409 Conflict
+422 Unprocessable Content
+429 Too Many Requests
+
+5xx → Server Error
+500 Internal Server Error
+502 Bad Gateway
+503 Service Unavailable
+504 Gateway Timeout
+
+
+103. CRUD API 🚀
+=====================================================
+C → Create
+R → Read
+U → Update
+D → Delete
+
+104. Postman 🧪
+==================================================
+Postman is an API development and testing platform.
+
+It allows you to send HTTP requests such as:
+GET
+POST
+PUT
+PATCH
+DELETE
+
+and inspect:
+
+Status code
+Response body
+Headers
+Response time
+Request data
+
+concepts used
+===================================
+Collection
+Request
+Method
+URL
+Params
+Authorization
+Headers
+Body
+Response
+Tests
+Environment
+Variables
+
+105. Backend Project Structure 🏗️
+=================================================
+Concept 1 — server.js
+Responsible mainly for starting the server.
+
+Concept 2 — app.js
+Responsible for configuring Express.
+
+Concept 3 — Routes
+Routes answer:
+"Which controller should handle this URL?"
+
+router.get("/", getJobs);
+router.post("/", createJob);
+router.get("/:id", getJob);
+
+Routes should generally remain small.
+
+Concept 4 — Controllers
+Controllers deal with:
+- req
+- res
+- HTTP status codes
+- calling services
+
+Controller = HTTP layer
+
+Concept 5 — Services
+Services contain business logic.
+
+Concept 6 — Middleware
+Middleware handles reusable request processing.
+

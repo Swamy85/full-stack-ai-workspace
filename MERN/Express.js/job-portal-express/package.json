@@ -1,0 +1,17 @@
+{
+  "name": "job-portal-express",
+  "version": "1.0.0",
+  "description": "Job Portal Express backend",
+  "main": "index.js",
+  "type":"module",
+  "scripts": {
+    "start": "node --env-file=.env src/server.js",
+    "dev": "node --watch --env-file=.env src/server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^5.2.1"
+  }
+}

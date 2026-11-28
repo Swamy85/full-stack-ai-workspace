@@ -1,0 +1,117 @@
+.container {
+  max-width: 1100px;
+
+  margin: auto;
+
+  padding: 30px;
+}
+
+.navbar {
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  padding: 15px 40px;
+
+  background: #222;
+
+  color: white;
+}
+
+.nav-links {
+  display: flex;
+
+  gap: 20px;
+}
+
+.nav-links a {
+  color: white;
+
+  text-decoration: none;
+}
+
+.nav-links a.active {
+  font-weight: bold;
+
+  text-decoration: underline;
+}
+
+.page {
+  padding: 30px 0;
+}
+
+.jobs-header {
+  display: flex;
+
+  justify-content: space-between;
+
+  margin-bottom: 25px;
+}
+
+.jobs-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, 1fr);
+
+  gap: 20px;
+}
+
+.job-card {
+  padding: 20px;
+
+  background: white;
+
+  border: 1px solid #ddd;
+
+  border-radius: 10px;
+
+  box-shadow:
+    0 2px 8px
+    rgba(0, 0, 0, 0.08);
+}
+
+.job-card h2 {
+  margin-top: 0;
+}
+
+.delete-button {
+  padding: 9px 15px;
+
+  border: none;
+
+  border-radius: 5px;
+
+  cursor: pointer;
+}
+
+.delete-button:disabled {
+  cursor: not-allowed;
+
+  opacity: 0.6;
+}
+
+.loading {
+  padding: 50px;
+
+  text-align: center;
+
+  font-size: 20px;
+}
+
+.error {
+  padding: 10px;
+
+  color: #c00;
+}
+
+
+@media (max-width: 700px) {
+
+  .jobs-grid {
+    grid-template-columns: 1fr;
+  }
+
+}

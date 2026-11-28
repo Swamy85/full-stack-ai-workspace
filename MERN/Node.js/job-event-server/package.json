@@ -1,0 +1,9 @@
+{
+  "name": "job-event-server",
+  "version": "1.0.0",
+  "description": "Event-driven Node.js Job Portal API",
+  "type": "module",
+  "scripts": {
+    "start": "node --env-file=.env src/server.js"
+  }
+}

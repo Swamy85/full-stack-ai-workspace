@@ -1,0 +1,46 @@
+/* Page styling */
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f4f4;
+}
+
+/* Main container */
+.container {
+    width: 400px;
+    margin: 50px auto;
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+}
+
+/* Input section */
+.input-section {
+    display: flex;
+    gap: 10px;
+}
+
+/* Input */
+#taskInput {
+    flex: 1;
+    padding: 10px;
+}
+
+/* Add button */
+#addButton {
+    padding: 10px 15px;
+    cursor: pointer;
+}
+
+/* Task list */
+li {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px;
+    margin-top: 8px;
+    background: #eee;
+}
+
+/* Completed task */
+.completed {
+    text-decoration: line-through;
+}

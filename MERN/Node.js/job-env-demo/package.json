@@ -1,0 +1,9 @@
+{
+  "name": "job-env-demo",
+  "version": "1.0.0",
+  "description": "Node.js environment variables demo",
+  "type": "module",
+  "scripts": {
+    "start": "node --env-file=.env src/app.js"
+  }
+}

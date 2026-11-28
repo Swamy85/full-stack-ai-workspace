@@ -1,0 +1,23 @@
+{
+  "name": "eventdesk-api",
+  "version": "1.0.0",
+  "description": "Layered REST API for event management",
+  "type":"module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js"
+  },
+  "keywords": ["demo", "event management", "REST API"],
+  "author": "Kotari Swamy",
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.7",
+    "express": "^5.3.0",
+    "mongoose": "^9.11.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}

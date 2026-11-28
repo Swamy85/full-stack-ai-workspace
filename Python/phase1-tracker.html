@@ -1,0 +1,1709 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Python Phase 1 · Progress Tracker</title>
+<meta name="description" content="A beautiful, interactive progress tracker for the 46 core Python topics in Phase 1.">
+<script>
+  try {
+    const savedTheme = localStorage.getItem('python-phase1-theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') {
+      document.documentElement.dataset.theme = savedTheme;
+    }
+  } catch (e) {}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #070a12;
+    --bg-2: #0b1020;
+    --text: #eef1fb;
+    --muted: #9aa5c0;
+    --faint: #6b7694;
+    --accent: #7c8cff;
+    --accent-2: #37e2a8;
+    --accent-3: #ff79c6;
+    --border: rgba(255, 255, 255, 0.09);
+    --border-strong: rgba(255, 255, 255, 0.17);
+    --card: rgba(255, 255, 255, 0.037);
+    --card-hover: rgba(255, 255, 255, 0.062);
+    --inset: rgba(255, 255, 255, 0.045);
+    --toolbar-bg: rgba(9, 13, 25, 0.74);
+    --hero-bg: linear-gradient(155deg, rgba(255, 255, 255, 0.062), rgba(255, 255, 255, 0.014));
+    --track: rgba(255, 255, 255, 0.075);
+    --shadow: 0 24px 70px rgba(0, 0, 0, 0.5);
+    --radius: 20px;
+  }
+
+  [data-theme="light"] {
+    color-scheme: light;
+    --bg: #f3f5fc;
+    --bg-2: #eaeefa;
+    --text: #141a2e;
+    --muted: #5a6482;
+    --faint: #8c96ae;
+    --accent: #5b6cf5;
+    --accent-2: #0fae7d;
+    --accent-3: #db4f9f;
+    --border: rgba(22, 32, 64, 0.09);
+    --border-strong: rgba(22, 32, 64, 0.19);
+    --card: rgba(255, 255, 255, 0.72);
+    --card-hover: #ffffff;
+    --inset: rgba(22, 32, 64, 0.045);
+    --toolbar-bg: rgba(255, 255, 255, 0.76);
+    --hero-bg: linear-gradient(155deg, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.55));
+    --track: rgba(22, 32, 64, 0.09);
+    --shadow: 0 24px 60px rgba(30, 42, 90, 0.12);
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--text);
+    background:
+      radial-gradient(1100px 620px at 8% -12%, rgba(124, 140, 255, 0.20), transparent 62%),
+      radial-gradient(900px 520px at 102% -2%, rgba(55, 226, 168, 0.12), transparent 58%),
+      radial-gradient(760px 480px at 50% 110%, rgba(255, 121, 198, 0.08), transparent 62%),
+      linear-gradient(180deg, var(--bg), var(--bg-2) 62%, var(--bg));
+    background-attachment: fixed;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+    background-size: 46px 46px;
+    -webkit-mask-image: radial-gradient(ellipse 85% 60% at 50% 0%, #000 25%, transparent 78%);
+    mask-image: radial-gradient(ellipse 85% 60% at 50% 0%, #000 25%, transparent 78%);
+  }
+
+  [data-theme="light"] body::before {
+    background-image:
+      linear-gradient(rgba(22, 32, 64, 0.032) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(22, 32, 64, 0.032) 1px, transparent 1px);
+  }
+
+  ::selection { background: rgba(124, 140, 255, 0.35); }
+
+  button, input { font: inherit; }
+  button { color: inherit; }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 8px;
+  }
+
+  .page {
+    position: relative;
+    z-index: 1;
+    width: min(1060px, calc(100% - 36px));
+    margin: 0 auto;
+    padding: 22px 0 48px;
+  }
+
+  /* ---------- Hero ---------- */
+
+  .hero {
+    position: relative;
+    overflow: hidden;
+    padding: 20px 24px 30px;
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    background: var(--hero-bg);
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+  }
+
+  .hero::before {
+    content: "";
+    position: absolute;
+    top: -55%;
+    left: -12%;
+    width: 62%;
+    height: 150%;
+    background: radial-gradient(closest-side, rgba(124, 140, 255, 0.30), transparent 72%);
+    filter: blur(18px);
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: "";
+    position: absolute;
+    right: -14%;
+    bottom: -70%;
+    width: 50%;
+    height: 130%;
+    background: radial-gradient(closest-side, rgba(55, 226, 168, 0.16), transparent 72%);
+    filter: blur(20px);
+    pointer-events: none;
+  }
+
+  .topbar {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .logo {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 13px;
+    background: linear-gradient(135deg, #7c8cff 0%, #37e2a8 100%);
+    color: #061019;
+    font-family: "Sora", system-ui, sans-serif;
+    font-weight: 800;
+    font-size: 0.95rem;
+    letter-spacing: -0.02em;
+    box-shadow: 0 10px 26px rgba(124, 140, 255, 0.34);
+  }
+
+  .brand-text { display: flex; flex-direction: column; line-height: 1.2; }
+  .brand-text strong { font-size: 0.84rem; font-weight: 700; letter-spacing: 0.01em; }
+  .brand-text span { font-size: 0.72rem; color: var(--faint); letter-spacing: 0.06em; text-transform: uppercase; }
+
+  .icon-btn {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    background: var(--inset);
+    color: var(--muted);
+    cursor: pointer;
+    transition: transform 0.2s ease, color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+  }
+
+  .icon-btn:hover {
+    color: var(--text);
+    background: var(--card-hover);
+    border-color: var(--border-strong);
+    transform: translateY(-1px);
+  }
+
+  .icon-btn svg { width: 18px; height: 18px; }
+  [data-theme="dark"] .icon-moon { display: none; }
+  [data-theme="light"] .icon-sun { display: none; }
+
+  .hero-grid {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(250px, 0.72fr);
+    align-items: center;
+    gap: 34px;
+    margin-top: 34px;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 7px 13px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--inset);
+    color: var(--muted);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+  }
+
+  .eyebrow i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent-2);
+    box-shadow: 0 0 0 4px rgba(55, 226, 168, 0.14);
+    animation: pulse 2.4s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 4px rgba(55, 226, 168, 0.14); }
+    50% { box-shadow: 0 0 0 7px rgba(55, 226, 168, 0.03); }
+  }
+
+  h1 {
+    margin: 18px 0 12px;
+    font-family: "Sora", system-ui, sans-serif;
+    font-size: clamp(2.05rem, 4.8vw, 3.35rem);
+    font-weight: 800;
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+  }
+
+  .grad {
+    background: linear-gradient(100deg, #8b98ff 0%, #37e2a8 55%, #62d9ff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  [data-theme="light"] .grad {
+    background: linear-gradient(100deg, #4b5ce6 0%, #0a9d72 60%, #0891b2 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+
+  .hero-copy > p {
+    max-width: 52ch;
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.95rem;
+    line-height: 1.65;
+  }
+
+  .progress-block { margin-top: 28px; }
+
+  .progress-labels {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 9px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .progress-labels #progressPct {
+    font-family: "Sora", system-ui, sans-serif;
+    font-size: 0.92rem;
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .track {
+    position: relative;
+    height: 12px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: var(--track);
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.24);
+  }
+
+  .track-fill {
+    position: relative;
+    width: 0;
+    height: 100%;
+    overflow: hidden;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #7c8cff 0%, #37e2a8 100%);
+    box-shadow: 0 0 20px rgba(55, 226, 168, 0.35);
+    transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .track-fill::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(100deg, transparent 25%, rgba(255, 255, 255, 0.45) 50%, transparent 75%);
+    transform: translateX(-100%);
+    animation: sheen 2.8s ease-in-out infinite;
+  }
+
+  @keyframes sheen {
+    0% { transform: translateX(-100%); }
+    55%, 100% { transform: translateX(100%); }
+  }
+
+  .motivation {
+    margin: 11px 0 0 !important;
+    font-size: 0.79rem !important;
+    color: var(--faint) !important;
+    line-height: 1.5 !important;
+  }
+
+  /* ---------- Ring card ---------- */
+
+  .ring-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    padding: 22px;
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    background: var(--card);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  }
+
+  .ring-wrap {
+    position: relative;
+    width: 168px;
+    aspect-ratio: 1;
+  }
+
+  .ring { display: block; width: 100%; height: 100%; }
+
+  .ring-track,
+  .ring-fill {
+    fill: none;
+    stroke-width: 9;
+  }
+
+  .ring-track { stroke: var(--track); }
+
+  .ring-fill {
+    stroke: url(#ringGrad);
+    stroke-linecap: round;
+    stroke-dasharray: 339.292;
+    stroke-dashoffset: 339.292;
+    transform: rotate(-90deg);
+    transform-origin: 64px 64px;
+    opacity: 0;
+    transition: stroke-dashoffset 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+    filter: drop-shadow(0 0 7px rgba(124, 140, 255, 0.45));
+  }
+
+  .ring-center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    pointer-events: none;
+  }
+
+  .ring-center strong {
+    font-family: "Sora", system-ui, sans-serif;
+    font-size: 2.15rem;
+    font-weight: 800;
+    letter-spacing: -0.045em;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ring-center strong span {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--muted);
+    margin-left: 2px;
+  }
+
+  .ring-center > span {
+    font-size: 0.63rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--faint);
+  }
+
+  .stat-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    width: 100%;
+  }
+
+  .stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    padding: 9px 4px;
+    border-radius: 12px;
+    background: var(--inset);
+  }
+
+  .stat strong {
+    font-family: "Sora", system-ui, sans-serif;
+    font-size: 1.02rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .stat > span {
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--faint);
+  }
+
+  .stat:first-child strong { color: var(--accent-2); }
+
+  /* ---------- Toolbar ---------- */
+
+  .toolbar {
+    position: sticky;
+    top: 10px;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 20px 0 18px;
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: var(--toolbar-bg);
+    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.24);
+    backdrop-filter: blur(20px) saturate(140%);
+    -webkit-backdrop-filter: blur(20px) saturate(140%);
+  }
+
+  .search {
+    position: relative;
+    flex: 1 1 230px;
+    display: flex;
+    align-items: center;
+    min-width: 0;
+  }
+
+  .search svg {
+    position: absolute;
+    left: 13px;
+    width: 16px;
+    height: 16px;
+    color: var(--faint);
+    pointer-events: none;
+  }
+
+  .search input {
+    width: 100%;
+    padding: 10px 40px 10px 38px;
+    border: 1px solid transparent;
+    border-radius: 11px;
+    background: var(--inset);
+    color: var(--text);
+    font-size: 0.84rem;
+    transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .search input::placeholder { color: var(--faint); }
+
+  .search input:focus {
+    outline: none;
+    border-color: rgba(124, 140, 255, 0.55);
+    background: var(--card-hover);
+    box-shadow: 0 0 0 4px rgba(124, 140, 255, 0.12);
+  }
+
+  .search kbd {
+    position: absolute;
+    right: 10px;
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--card);
+    color: var(--faint);
+    font-family: inherit;
+    font-size: 0.72rem;
+    pointer-events: none;
+  }
+
+  .filters {
+    display: flex;
+    gap: 4px;
+    padding: 3px;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    background: var(--inset);
+  }
+
+  .chip {
+    padding: 7px 12px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--muted);
+    font-size: 0.77rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+  }
+
+  .chip:hover { color: var(--text); }
+
+  .chip.active {
+    background: var(--card-hover);
+    color: var(--text);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.14);
+  }
+
+  .toolbar-actions { display: flex; gap: 8px; margin-left: auto; }
+
+  .btn {
+    padding: 10px 15px;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    background: var(--card);
+    color: var(--text);
+    font-size: 0.8rem;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+  }
+
+  .btn:hover {
+    background: var(--card-hover);
+    border-color: var(--border-strong);
+    transform: translateY(-1px);
+  }
+
+  .btn.primary {
+    border-color: transparent;
+    background: linear-gradient(135deg, #7c8cff 0%, #6a78ff 100%);
+    color: #fff;
+    box-shadow: 0 8px 22px rgba(124, 140, 255, 0.32);
+  }
+
+  .btn.primary:hover {
+    box-shadow: 0 12px 28px rgba(124, 140, 255, 0.42);
+    transform: translateY(-1px);
+  }
+
+  .btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none !important;
+    box-shadow: none !important;
+  }
+
+  #resetBtn:hover {
+    color: #ff8095;
+    border-color: rgba(255, 128, 149, 0.4);
+  }
+
+  /* ---------- Sections ---------- */
+
+  .board { display: flex; flex-direction: column; gap: 12px; }
+
+  .section {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--card);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+    transition: border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+    animation: rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .section:nth-child(2) { animation-delay: 0.03s; }
+  .section:nth-child(3) { animation-delay: 0.06s; }
+  .section:nth-child(4) { animation-delay: 0.09s; }
+  .section:nth-child(5) { animation-delay: 0.12s; }
+  .section:nth-child(6) { animation-delay: 0.15s; }
+  .section:nth-child(7) { animation-delay: 0.18s; }
+  .section:nth-child(8) { animation-delay: 0.21s; }
+  .section:nth-child(9) { animation-delay: 0.24s; }
+  .section:nth-child(10) { animation-delay: 0.27s; }
+  .section:nth-child(11) { animation-delay: 0.3s; }
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  .section:hover { border-color: var(--border-strong); }
+
+  .section.is-complete {
+    border-color: color-mix(in srgb, var(--accent-2) 26%, var(--border));
+    background:
+      linear-gradient(120deg, color-mix(in srgb, var(--accent-2) 5%, transparent), transparent 55%),
+      var(--card);
+  }
+
+  .section-head {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    padding: 15px 17px;
+    border: 0;
+    border-radius: var(--radius);
+    background: transparent;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .section-icon {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border: 1px solid color-mix(in srgb, var(--tone) 30%, transparent);
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--tone) 12%, transparent);
+    color: var(--tone);
+    font-size: 1.02rem;
+    font-weight: 700;
+    line-height: 1;
+    text-shadow: 0 0 16px color-mix(in srgb, var(--tone) 55%, transparent);
+  }
+
+  .section.is-complete .section-icon {
+    border-color: rgba(55, 226, 168, 0.34);
+    background: rgba(55, 226, 168, 0.12);
+    color: var(--accent-2);
+  }
+
+  .section-titles { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+
+  .section-title {
+    font-family: "Sora", system-ui, sans-serif;
+    font-size: 0.94rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .section-blurb {
+    overflow: hidden;
+    color: var(--faint);
+    font-size: 0.74rem;
+    line-height: 1.35;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .section-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .section-count {
+    padding: 5px 9px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--inset);
+    color: var(--muted);
+    font-size: 0.69rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.03em;
+  }
+
+  .section.is-complete .section-count {
+    border-color: rgba(55, 226, 168, 0.3);
+    background: rgba(55, 226, 168, 0.12);
+    color: var(--accent-2);
+  }
+
+  .mini-track {
+    width: 58px;
+    height: 5px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: var(--track);
+  }
+
+  .mini-track i {
+    display: block;
+    width: 0;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, var(--tone), var(--accent-2));
+    transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .chevron {
+    display: grid;
+    place-items: center;
+    color: var(--faint);
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .chevron svg { width: 16px; height: 16px; }
+  .section.collapsed .chevron { transform: rotate(-90deg); }
+
+  .section-body {
+    display: grid;
+    grid-template-rows: 1fr;
+    transition: grid-template-rows 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .section-body > * { min-height: 0; }
+
+  .section.collapsed .section-body { grid-template-rows: 0fr; }
+
+  .topics {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    overflow: hidden;
+    padding: 0 9px 9px;
+  }
+
+  .topic {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 11px;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+  }
+
+  .topic:hover {
+    background: var(--card-hover);
+    border-color: var(--border);
+    transform: translateX(2px);
+  }
+
+  .topic-input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .check {
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border: 1.5px solid var(--border-strong);
+    border-radius: 7px;
+    color: #fff;
+    transition: background 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+  }
+
+  .check svg {
+    width: 13px;
+    height: 13px;
+    opacity: 0;
+    transform: scale(0.4);
+    transition: opacity 0.18s ease, transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .topic-input:focus-visible + .check {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  .topic.done .check {
+    border-color: transparent;
+    background: linear-gradient(135deg, #7c8cff 0%, #37e2a8 100%);
+    box-shadow: 0 0 0 4px rgba(55, 226, 168, 0.11);
+  }
+
+  .topic.done .check svg { opacity: 1; transform: scale(1); }
+
+  .num {
+    width: 2.3ch;
+    color: var(--faint);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.68rem;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    transition: color 0.2s ease;
+  }
+
+  .topic.done .num { color: var(--accent-2); }
+
+  .topic-title {
+    min-width: 0;
+    font-size: 0.875rem;
+    line-height: 1.4;
+    transition: color 0.2s ease, opacity 0.2s ease;
+  }
+
+  .topic.done .topic-title {
+    color: var(--faint);
+    text-decoration: line-through;
+    text-decoration-thickness: 1px;
+    text-decoration-color: color-mix(in srgb, var(--faint) 70%, transparent);
+  }
+
+  .state {
+    min-width: 58px;
+    color: var(--faint);
+    font-size: 0.59rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-align: right;
+    text-transform: uppercase;
+    transition: color 0.2s ease;
+  }
+
+  .topic.done .state { color: var(--accent-2); }
+
+  .is-hidden { display: none !important; }
+
+  .empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    margin-top: 14px;
+    padding: 54px 24px;
+    border: 1px dashed var(--border-strong);
+    border-radius: var(--radius);
+    background: var(--card);
+    text-align: center;
+  }
+
+  .empty[hidden] { display: none; }
+
+  .empty strong {
+    font-family: "Sora", system-ui, sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  .empty span { color: var(--faint); font-size: 0.82rem; }
+
+  .empty-icon {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    margin-bottom: 4px;
+    border-radius: 14px;
+    background: var(--inset);
+    color: var(--faint);
+  }
+
+  .empty-icon svg { width: 21px; height: 21px; }
+
+  /* ---------- Footer & toast ---------- */
+
+  footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 26px;
+    padding: 0 6px;
+    color: var(--faint);
+    font-size: 0.72rem;
+  }
+
+  footer strong { color: var(--muted); font-weight: 600; }
+
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    z-index: 120;
+    max-width: calc(100% - 32px);
+    padding: 12px 18px;
+    border: 1px solid var(--border-strong);
+    border-radius: 13px;
+    background: var(--toolbar-bg);
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.4);
+    color: var(--text);
+    font-size: 0.82rem;
+    font-weight: 500;
+    text-align: center;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, 16px);
+    transition: opacity 0.28s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+  }
+
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  #confetti {
+    position: fixed;
+    inset: 0;
+    z-index: 110;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  /* ---------- Responsive ---------- */
+
+  @media (max-width: 840px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 26px; margin-top: 26px; }
+    .ring-card { flex-direction: row; flex-wrap: wrap; justify-content: center; }
+    .ring-wrap { width: 142px; }
+    .stat-row { flex: 1 1 210px; }
+  }
+
+  @media (max-width: 720px) {
+    .page { width: calc(100% - 24px); padding-top: 12px; }
+    .hero { padding: 16px 16px 24px; border-radius: 24px; }
+    .toolbar { flex-direction: column; align-items: stretch; top: 6px; }
+    .search { flex: 1 1 auto; }
+    .filters { justify-content: space-between; }
+    .chip { flex: 1; }
+    .toolbar-actions { display: grid; grid-template-columns: 1fr 1fr; margin-left: 0; }
+    .section-blurb { display: none; }
+    .mini-track { width: 44px; }
+    footer { justify-content: center; text-align: center; }
+  }
+
+  @media (max-width: 540px) {
+    .hero-grid { gap: 20px; }
+    .ring-card { gap: 14px; padding: 16px; }
+    .ring-wrap { width: 124px; }
+    .section-head { gap: 10px; padding: 13px 12px; }
+    .section-icon { width: 35px; height: 35px; border-radius: 10px; font-size: 0.9rem; }
+    .section-title { font-size: 0.86rem; }
+    .section-meta { gap: 6px; }
+    .mini-track { display: none; }
+    .topics { padding: 0 5px 6px; }
+    .topic { gap: 9px; padding: 10px 8px; }
+    .state { display: none; }
+    .topic-title { font-size: 0.83rem; }
+    .search kbd { display: none; }
+    .stat-row { gap: 4px; }
+    .eyebrow { font-size: 0.63rem; }
+    footer { flex-direction: column; align-items: center; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+</style>
+</head>
+<body>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<div class="page">
+  <header class="hero">
+    <div class="topbar">
+      <a class="brand" href="#top" aria-label="Python Phase 1 tracker home">
+        <span class="logo" aria-hidden="true">Py</span>
+        <span class="brand-text">
+          <strong>Python Programming</strong>
+          <span>Phase 01 · Tracker</span>
+        </span>
+      </a>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch color theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+        </svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
+    </div>
+
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow"><i aria-hidden="true"></i> 46 topics · self-paced</span>
+        <h1>Python, from <span class="grad">zero to async.</span></h1>
+        <p>Phase 1 covers the core of the language — syntax, collections, functions, OOP, typing and more. Tick off each topic as you master it.</p>
+
+        <div class="progress-block">
+          <div class="progress-labels">
+            <span id="progressText">0 of 46 complete</span>
+            <span id="progressPct">0%</span>
+          </div>
+          <div class="track" role="progressbar" aria-label="Phase 1 progress" aria-valuemin="0" aria-valuemax="46" aria-valuenow="0" id="progressTrack">
+            <div class="track-fill" id="trackFill"></div>
+          </div>
+          <p class="motivation" id="motivation">Ready when you are — start with the foundations.</p>
+        </div>
+      </div>
+
+      <aside class="ring-card" aria-label="Phase progress summary">
+        <div class="ring-wrap">
+          <svg viewBox="0 0 128 128" class="ring" aria-hidden="true">
+            <defs>
+              <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#7c8cff"></stop>
+                <stop offset="100%" stop-color="#37e2a8"></stop>
+              </linearGradient>
+            </defs>
+            <circle class="ring-track" cx="64" cy="64" r="54"></circle>
+            <circle class="ring-fill" id="ringFill" cx="64" cy="64" r="54"></circle>
+          </svg>
+          <div class="ring-center">
+            <strong id="ringPct">0<span>%</span></strong>
+            <span>complete</span>
+          </div>
+        </div>
+        <div class="stat-row">
+          <div class="stat"><strong id="statDone">0</strong><span>Done</span></div>
+          <div class="stat"><strong id="statLeft">46</strong><span>Left</span></div>
+          <div class="stat"><strong id="statSections">0</strong><span>Sections</span></div>
+        </div>
+      </aside>
+    </div>
+  </header>
+
+  <div class="toolbar" id="top">
+    <div class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"></circle>
+        <path d="m20 20-3.5-3.5"></path>
+      </svg>
+      <input id="search" type="search" placeholder="Search topics…" autocomplete="off" aria-label="Search topics">
+      <kbd aria-hidden="true">/</kbd>
+    </div>
+
+    <div class="filters" role="group" aria-label="Filter topics">
+      <button class="chip active" type="button" data-filter="all" aria-pressed="true">All</button>
+      <button class="chip" type="button" data-filter="remaining" aria-pressed="false">Remaining</button>
+      <button class="chip" type="button" data-filter="done" aria-pressed="false">Done</button>
+    </div>
+
+    <div class="toolbar-actions">
+      <button class="btn" id="resetBtn" type="button">Reset</button>
+      <button class="btn primary" id="completeBtn" type="button">Complete all</button>
+    </div>
+  </div>
+
+  <main>
+    <div class="board" id="board"></div>
+    <div class="empty" id="empty" hidden>
+      <span class="empty-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="m20 20-3.5-3.5"></path>
+        </svg>
+      </span>
+      <strong>No topics found</strong>
+      <span>Try a different search or switch the filter.</span>
+    </div>
+  </main>
+
+  <footer>
+    <span>Progress is saved automatically in this browser.</span>
+    <span><strong>Phase 1</strong> · Python Programming</span>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- Data ---------- */
+
+  const SECTIONS = [
+    {
+      title: "Foundations",
+      blurb: "Install, variables, core types and casting.",
+      icon: "◉",
+      tone: "#8b95ff",
+      topics: [
+        "Python introduction and installation",
+        "Variables and naming conventions",
+        "Data types: int, float, str, bool, None",
+        "Type checking using type()",
+        "Type conversion and casting"
+      ]
+    },
+    {
+      title: "Operators",
+      blurb: "Arithmetic, comparison, logical, assignment and bitwise.",
+      icon: "⊕",
+      tone: "#62d9ff",
+      topics: [
+        "Arithmetic operators",
+        "Comparison operators",
+        "Logical operators",
+        "Assignment operators",
+        "Bitwise operators"
+      ]
+    },
+    {
+      title: "Strings",
+      blurb: "Everyday text handling and f-string formatting.",
+      icon: "❝",
+      tone: "#5eead4",
+      topics: [
+        "Strings and string methods",
+        "String formatting: f-strings"
+      ]
+    },
+    {
+      title: "Collections",
+      blurb: "Lists, tuples, sets, dictionaries and slicing.",
+      icon: "▤",
+      tone: "#37e2a8",
+      topics: [
+        "Lists and list operations",
+        "Tuples and tuple operations",
+        "Sets and set operations",
+        "Dictionaries and dictionary methods",
+        "Indexing and slicing",
+        "Nested collections and mutation"
+      ]
+    },
+    {
+      title: "Control Flow",
+      blurb: "Branching, loops and membership checks.",
+      icon: "⑂",
+      tone: "#a3e635",
+      topics: [
+        "Conditional statements: if, elif, else",
+        "for loops and while loops",
+        "range(), break and continue",
+        "Membership and identity operators"
+      ]
+    },
+    {
+      title: "Functions & Functional Style",
+      blurb: "Arguments, scope, lambdas and comprehensions.",
+      icon: "ƒ",
+      tone: "#facc15",
+      topics: [
+        "Functions and return statements",
+        "Function parameters and arguments",
+        "Default and keyword arguments",
+        "Variable scope and lifetime",
+        "Lambda functions",
+        "List comprehensions",
+        "Dictionary and set comprehensions",
+        "Built-in functions: map(), filter(), sorted(), zip(), enumerate()"
+      ]
+    },
+    {
+      title: "Modules & Tooling",
+      blurb: "Imports, pip and reproducible environments.",
+      icon: "⬡",
+      tone: "#fb923c",
+      topics: [
+        "Modules, packages and imports",
+        "pip and package installation",
+        "Virtual environments and requirements.txt"
+      ]
+    },
+    {
+      title: "Errors & Files",
+      blurb: "Exceptions, file I/O and JSON persistence.",
+      icon: "△",
+      tone: "#ff8a5c",
+      topics: [
+        "Exception handling: try, except, else, finally",
+        "Custom exceptions",
+        "File handling: read, write, append",
+        "JSON serialization and deserialization"
+      ]
+    },
+    {
+      title: "Object-Oriented Python",
+      blurb: "Classes, inheritance and dataclasses.",
+      icon: "◍",
+      tone: "#ff79c6",
+      topics: [
+        "Object-oriented programming: classes and objects",
+        "Constructors, self and instance methods",
+        "Inheritance, polymorphism and encapsulation",
+        "Composition and dataclasses"
+      ]
+    },
+    {
+      title: "Type System",
+      blurb: "Annotations, unions and generics.",
+      icon: "⟨⟩",
+      tone: "#c084fc",
+      topics: [
+        "Type hints and annotations",
+        "Optional types, unions and generics"
+      ]
+    },
+    {
+      title: "Async & Testing",
+      blurb: "Concurrency, debugging and pytest fundamentals.",
+      icon: "ϟ",
+      tone: "#818cf8",
+      topics: [
+        "Synchronous vs asynchronous programming",
+        "async and await",
+        "Debugging, logging, breakpoints and pytest basics"
+      ]
+    }
+  ];
+
+  SECTIONS.forEach(function (section) {
+    section.topics = section.topics.map(function (title) {
+      return { title: title };
+    });
+  });
+
+  const TOTAL = SECTIONS.reduce(function (sum, section) {
+    return sum + section.topics.length;
+  }, 0);
+
+  const STORAGE_KEY = "python-phase1-progress-v1";
+  const THEME_KEY = "python-phase1-theme";
+  const CIRC = 2 * Math.PI * 54;
+
+  /* ---------- Elements ---------- */
+
+  const board = document.getElementById("board");
+  const empty = document.getElementById("empty");
+  const search = document.getElementById("search");
+  const ringFill = document.getElementById("ringFill");
+  const ringPct = document.getElementById("ringPct");
+  const trackFill = document.getElementById("trackFill");
+  const progressTrack = document.getElementById("progressTrack");
+  const progressText = document.getElementById("progressText");
+  const progressPct = document.getElementById("progressPct");
+  const motivation = document.getElementById("motivation");
+  const statDone = document.getElementById("statDone");
+  const statLeft = document.getElementById("statLeft");
+  const statSections = document.getElementById("statSections");
+  const completeBtn = document.getElementById("completeBtn");
+  const resetBtn = document.getElementById("resetBtn");
+  const themeBtn = document.getElementById("themeBtn");
+  const toastEl = document.getElementById("toast");
+  const canvas = document.getElementById("confetti");
+
+  const CHECK_SVG =
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>';
+  const CHEVRON_SVG =
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>';
+
+  const state = {
+    done: loadProgress(),
+    filter: "all",
+    query: ""
+  };
+
+  let confettiFrame = 0;
+  let toastTimer = 0;
+
+  /* ---------- Helpers ---------- */
+
+  function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, function (char) {
+      return {
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      }[char];
+    });
+  }
+
+  function loadProgress() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      if (!Array.isArray(raw)) return new Set();
+      return new Set(
+        raw.filter(function (id) {
+          return Number.isInteger(id) && id >= 0 && id < TOTAL;
+        })
+      );
+    } catch (error) {
+      return new Set();
+    }
+  }
+
+  function saveProgress() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(state.done)));
+    } catch (error) {
+      /* Storage can be unavailable (private mode); the tracker still works. */
+    }
+  }
+
+  function setCollapsed(section, collapsed) {
+    section.classList.toggle("collapsed", collapsed);
+    const head = section.querySelector(".section-head");
+    if (head) head.setAttribute("aria-expanded", String(!collapsed));
+  }
+
+  function toast(message) {
+    toastEl.textContent = message;
+    toastEl.classList.add("show");
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(function () {
+      toastEl.classList.remove("show");
+    }, 2400);
+  }
+
+  /* ---------- Build ---------- */
+
+  function buildBoard() {
+    let id = 0;
+
+    board.innerHTML = SECTIONS.map(function (section, sectionIndex) {
+      const rows = section.topics.map(function (topic) {
+        const topicId = id++;
+        const safeTitle = escapeHTML(topic.title);
+        return (
+          '<label class="topic" data-id="' + topicId + '" data-title="' + safeTitle + '">' +
+            '<input class="topic-input" type="checkbox" aria-label="' + safeTitle + '">' +
+            '<span class="check" aria-hidden="true">' + CHECK_SVG + "</span>" +
+            '<span class="num" aria-hidden="true">' + String(topicId + 1).padStart(2, "0") + "</span>" +
+            '<span class="topic-title">' + safeTitle + "</span>" +
+            '<span class="state" aria-hidden="true">Pending</span>' +
+          "</label>"
+        );
+      }).join("");
+
+      return (
+        '<section class="section" data-section="' + sectionIndex + '" style="--tone:' + section.tone + '">' +
+          '<button class="section-head" type="button" aria-expanded="true">' +
+            '<span class="section-icon" aria-hidden="true">' + section.icon + "</span>" +
+            '<span class="section-titles">' +
+              '<span class="section-title">' + escapeHTML(section.title) + "</span>" +
+              '<span class="section-blurb">' + escapeHTML(section.blurb) + "</span>" +
+            "</span>" +
+            '<span class="section-meta">' +
+              '<span class="section-count" data-count>0/' + section.topics.length + "</span>" +
+              '<span class="mini-track" aria-hidden="true"><i></i></span>' +
+            "</span>" +
+            '<span class="chevron" aria-hidden="true">' + CHEVRON_SVG + "</span>" +
+          "</button>" +
+          '<div class="section-body">' +
+            '<div class="topics">' + rows + "</div>" +
+          "</div>" +
+        "</section>"
+      );
+    }).join("");
+  }
+
+  /* ---------- Render ---------- */
+
+  function render() {
+    let doneCount = 0;
+
+    board.querySelectorAll(".topic").forEach(function (row) {
+      const id = Number(row.dataset.id);
+      const isDone = state.done.has(id);
+      if (isDone) doneCount += 1;
+
+      row.classList.toggle("done", isDone);
+      row.querySelector(".topic-input").checked = isDone;
+      row.querySelector(".state").textContent = isDone ? "Done" : "Pending";
+    });
+
+    let completedSections = 0;
+    const sectionEls = board.querySelectorAll(".section");
+
+    sectionEls.forEach(function (section) {
+      const rows = section.querySelectorAll(".topic");
+      let sectionDone = 0;
+
+      rows.forEach(function (row) {
+        if (state.done.has(Number(row.dataset.id))) sectionDone += 1;
+      });
+
+      const sectionTotal = rows.length;
+      const isComplete = sectionDone === sectionTotal;
+      if (isComplete) completedSections += 1;
+
+      section.classList.toggle("is-complete", isComplete);
+      section.querySelector("[data-count]").textContent = sectionDone + "/" + sectionTotal;
+      section.querySelector(".mini-track i").style.width = (sectionDone / sectionTotal) * 100 + "%";
+    });
+
+    const pct = TOTAL === 0 ? 0 : Math.round((doneCount / TOTAL) * 100);
+    const left = TOTAL - doneCount;
+
+    trackFill.style.width = pct + "%";
+    progressTrack.setAttribute("aria-valuenow", String(doneCount));
+    progressText.textContent = doneCount + " of " + TOTAL + " complete";
+    progressPct.textContent = pct + "%";
+    ringPct.innerHTML = pct + "<span>%</span>";
+    ringFill.style.strokeDashoffset = String(CIRC * (1 - doneCount / TOTAL));
+    ringFill.style.opacity = doneCount === 0 ? "0" : "1";
+    statDone.textContent = String(doneCount);
+    statLeft.textContent = String(left);
+    statSections.textContent = String(completedSections);
+
+    completeBtn.disabled = doneCount === TOTAL;
+    completeBtn.textContent = doneCount === TOTAL ? "All complete ✓" : "Complete all";
+
+    if (pct === 100) {
+      motivation.textContent = "Phase 1 complete. Time to build something real. 🚀";
+    } else if (pct >= 75) {
+      motivation.textContent = "Almost there — async and testing are within reach.";
+    } else if (pct >= 50) {
+      motivation.textContent = "Past the midpoint. Collections and functions are paying off.";
+    } else if (pct >= 25) {
+      motivation.textContent = "Momentum looks good. Keep stacking the fundamentals.";
+    } else if (pct > 0) {
+      motivation.textContent = "Nice start — every checked box compounds.";
+    } else {
+      motivation.textContent = "Ready when you are — start with the foundations.";
+    }
+
+    document.title = doneCount + "/" + TOTAL + " · Python Phase 1 Tracker";
+
+    applyFilter();
+    saveProgress();
+  }
+
+  function applyFilter() {
+    const query = state.query.trim().toLowerCase();
+    let visibleSections = 0;
+
+    board.querySelectorAll(".section").forEach(function (section) {
+      let anyVisible = false;
+
+      section.querySelectorAll(".topic").forEach(function (row) {
+        const isDone = state.done.has(Number(row.dataset.id));
+        const matchesQuery = !query || row.dataset.title.toLowerCase().indexOf(query) !== -1;
+        const matchesFilter =
+          state.filter === "all" ||
+          (state.filter === "done" && isDone) ||
+          (state.filter === "remaining" && !isDone);
+
+        const show = matchesQuery && matchesFilter;
+        row.classList.toggle("is-hidden", !show);
+        if (show) anyVisible = true;
+      });
+
+      section.classList.toggle("is-hidden", !anyVisible);
+      if (anyVisible) visibleSections += 1;
+      if (query && anyVisible) setCollapsed(section, false);
+    });
+
+    empty.hidden = visibleSections > 0;
+  }
+
+  /* ---------- Theme ---------- */
+
+  themeBtn.addEventListener("click", function () {
+    const isDark = document.documentElement.dataset.theme !== "light";
+    const next = isDark ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    try {
+      localStorage.setItem(THEME_KEY, next);
+    } catch (error) {}
+  });
+
+  /* ---------- Interactions ---------- */
+
+  board.addEventListener("change", function (event) {
+    const input = event.target.closest(".topic-input");
+    if (!input) return;
+
+    const row = input.closest(".topic");
+    const id = Number(row.dataset.id);
+    const before = state.done.size;
+
+    if (input.checked) {
+      state.done.add(id);
+    } else {
+      state.done.delete(id);
+    }
+
+    render();
+
+    if (input.checked && before < TOTAL && state.done.size === TOTAL) {
+      launchConfetti();
+      toast("Phase 1 complete — outstanding work! 🎉");
+    }
+  });
+
+  board.addEventListener("click", function (event) {
+    const head = event.target.closest(".section-head");
+    if (!head) return;
+
+    const section = head.closest(".section");
+    setCollapsed(section, !section.classList.contains("collapsed"));
+  });
+
+  document.querySelectorAll(".chip").forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      state.filter = chip.dataset.filter;
+
+      document.querySelectorAll(".chip").forEach(function (other) {
+        const active = other === chip;
+        other.classList.toggle("active", active);
+        other.setAttribute("aria-pressed", String(active));
+      });
+
+      applyFilter();
+    });
+  });
+
+  search.addEventListener("input", function () {
+    state.query = search.value;
+    applyFilter();
+  });
+
+  completeBtn.addEventListener("click", function () {
+    if (state.done.size === TOTAL) return;
+
+    for (let id = 0; id < TOTAL; id += 1) {
+      state.done.add(id);
+    }
+
+    render();
+    launchConfetti();
+    toast("All " + TOTAL + " topics marked complete. 🎉");
+  });
+
+  resetBtn.addEventListener("click", function () {
+    if (state.done.size === 0) {
+      toast("Nothing to reset — you are all clear.");
+      return;
+    }
+
+    const confirmed = window.confirm("Reset all progress? This cannot be undone.");
+    if (!confirmed) return;
+
+    state.done.clear();
+    state.filter = "all";
+    state.query = "";
+    search.value = "";
+
+    document.querySelectorAll(".chip").forEach(function (chip) {
+      const active = chip.dataset.filter === "all";
+      chip.classList.toggle("active", active);
+      chip.setAttribute("aria-pressed", String(active));
+    });
+
+    render();
+    toast("Progress reset. Fresh start!");
+  });
+
+  document.addEventListener("keydown", function (event) {
+    const target = event.target;
+    const typing = target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA");
+
+    if (event.key === "/" && !typing) {
+      event.preventDefault();
+      search.focus();
+      return;
+    }
+
+    if (event.key === "Escape" && target === search && search.value) {
+      search.value = "";
+      state.query = "";
+      applyFilter();
+    }
+  });
+
+  /* ---------- Confetti ---------- */
+
+  function launchConfetti() {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const width = window.innerWidth;
+    const height = window.innerHeight;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    canvas.width = Math.floor(width * dpr);
+    canvas.height = Math.floor(height * dpr);
+    canvas.style.width = width + "px";
+    canvas.style.height = height + "px";
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const colors = ["#7c8cff", "#37e2a8", "#ff79c6", "#ffd166", "#62d9ff", "#c084fc"];
+    const pieces = Array.from({ length: 150 }, function () {
+      return {
+        x: Math.random() * width,
+        y: -height * 0.2 - Math.random() * height * 0.3,
+        vx: (Math.random() - 0.5) * 2.6,
+        vy: 2.2 + Math.random() * 3.6,
+        size: 4 + Math.random() * 7,
+        rot: Math.random() * Math.PI * 2,
+        vr: (Math.random() - 0.5) * 0.26,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        round: Math.random() > 0.55
+      };
+    });
+
+    const start = performance.now();
+    const duration = 3200;
+
+    window.cancelAnimationFrame(confettiFrame);
+
+    function frame(now) {
+      const elapsed = now - start;
+      const fade = Math.max(0, Math.min(1, (duration - elapsed) / 900));
+
+      ctx.clearRect(0, 0, width, height);
+
+      pieces.forEach(function (piece) {
+        piece.x += piece.vx;
+        piece.y += piece.vy;
+        piece.vy += 0.035;
+        piece.rot += piece.vr;
+
+        if (piece.y > height + 40) {
+          piece.y = -20;
+          piece.x = Math.random() * width;
+          piece.vy = 2.2 + Math.random() * 3;
+        }
+
+        ctx.save();
+        ctx.globalAlpha = fade;
+        ctx.translate(piece.x, piece.y);
+        ctx.rotate(piece.rot);
+        ctx.fillStyle = piece.color;
+
+        if (piece.round) {
+          ctx.beginPath();
+          ctx.arc(0, 0, piece.size * 0.44, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          ctx.fillRect(-piece.size / 2, -piece.size / 4, piece.size, piece.size * 0.52);
+        }
+
+        ctx.restore();
+      });
+
+      if (elapsed < duration) {
+        confettiFrame = window.requestAnimationFrame(frame);
+      } else {
+        ctx.clearRect(0, 0, width, height);
+      }
+    }
+
+    confettiFrame = window.requestAnimationFrame(frame);
+  }
+
+  /* ---------- Init ---------- */
+
+  if (TOTAL !== 46) {
+    console.warn("Expected 46 topics, found " + TOTAL + ".");
+  }
+
+  buildBoard();
+  render();
+})();
+</script>
+</body>
+</html>

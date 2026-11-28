@@ -1,0 +1,22 @@
+{
+  "name": "npm-basics",
+  "version": "1.0.0",
+  "description": "basics",
+  "main": "index.js",
+  "scripts": {
+    "test": "npm basics"
+  },
+  "repository": {
+    "type": "git",
+    "url": "npm_basics"
+  },
+  "keywords": [
+    "npm",
+    "basics"
+  ],
+  "author": "npm_auth",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^5.2.1"
+  }
+}

@@ -1,0 +1,117 @@
+.container {
+  max-width: 1100px;
+  margin: auto;
+  padding: 30px;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 15px 40px;
+
+  background: #222;
+  color: white;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+}
+
+.nav-links a.active {
+  font-weight: bold;
+  text-decoration: underline;
+}
+
+.nav-links button {
+  padding: 7px 12px;
+  cursor: pointer;
+}
+
+.page {
+  padding: 30px 0;
+}
+
+.button {
+  display: inline-block;
+
+  margin-top: 15px;
+  padding: 10px 18px;
+
+  background: #222;
+  color: white;
+
+  text-decoration: none;
+  border-radius: 5px;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+
+  gap: 15px;
+
+  width: 350px;
+}
+
+.login-form input {
+  padding: 10px;
+}
+
+.login-form button {
+  padding: 10px;
+  cursor: pointer;
+}
+
+.dashboard {
+  display: flex;
+  min-height: 500px;
+
+  background: white;
+}
+
+.sidebar {
+  width: 220px;
+
+  padding: 25px;
+
+  background: #222;
+  color: white;
+}
+
+.sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.sidebar a {
+  color: white;
+  text-decoration: none;
+}
+
+.sidebar a.active {
+  font-weight: bold;
+  text-decoration: underline;
+}
+
+.dashboard-content {
+  flex: 1;
+  padding: 30px;
+}
+
+.card {
+  padding: 20px;
+  margin-bottom: 15px;
+
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
