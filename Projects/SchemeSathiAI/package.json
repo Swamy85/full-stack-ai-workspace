@@ -1,0 +1,12 @@
+{
+  "name": "schemesathiai",
+  "version": "1.0.0",
+  "description": "AI-powered Indian Government Scheme Discovery and Eligibility Assistant",
+  "type": "module",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}

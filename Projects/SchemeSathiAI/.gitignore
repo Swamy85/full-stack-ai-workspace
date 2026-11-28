@@ -1,0 +1,26 @@
+# dependencies
+node_modules/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+#logs
+logs/
+*.log
+npm-debug.log*
+
+# Build output
+dist/
+build/
+
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor settings
+.vscode/
+
