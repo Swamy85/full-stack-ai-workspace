@@ -2,15 +2,21 @@
 import express from "express";
 import "dotenv/config";
 import env from "./config/env.js";
+import cors from "cors";
 
 import schemeRoutes from "./routes/schemeRoutes.js";
 import errorHandler from "./middleware/errorMiddleware.js";
 const app = express();
 
+app.use(cors({
+  origin: "http://localhost:5173"
+}));
+
+app.use(express.json());
+
 const PORT = 5000;
 
 // Built-in middleware
-app.use(express.json());
 
 // Request logger
 app.use((req, res, next) => {

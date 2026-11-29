@@ -1,0 +1,6 @@
+//RAG
+Retrieval-Augmented Generation
+
+=> RAG allows an AI model to search for relevent information from external documents before generating an answer.
+
+
